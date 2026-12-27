@@ -1,7 +1,11 @@
-# RealTime-Drone-Video-Captioning
+# Drone Video Captioning
+
+Generate descriptions of a video file, webcam or RTSP feed with BLIP. Start with a local video so you can compare captions against the original frames.
+
+**First run** · Install PyTorch separately from `requirements.txt`. The application downloads `Salesforce/blip-image-captioning-large` when uncached. The Flask log viewer binds to all interfaces on port 5000, so use a trusted network and keep sensitive stream URLs out of logs.
 
 ## Table of Contents
-1. [Introduction](#introduction)
+1. [Drone Video Captioning](#drone-video-captioning)
 2. [Project Overview](#project-overview)
 3. [Detailed Architecture](#detailed-architecture)
     - [Module Descriptions](#module-descriptions)
@@ -21,18 +25,12 @@
 
 ---
 
-## Introduction
-
-Welcome to the **RealTime-Drone-Video-Captioning** project! This repository houses a sophisticated Python application designed for real-time captioning of drone video feeds. Leveraging a fine-tuned BLIP model from Salesforce, the application provides accurate, context-aware captions for various video inputs including files, RTSP streams, and USB cameras. This guide is intended for developers, system administrators, and end-users who want to understand every detail of the project.
-
----
-
 ## Project Overview
 
 The primary goal of this project is to deliver a robust, real-time video captioning solution with an intuitive GUI built using PyQt5. The system is divided into three core components:
 
 - **Video Input Module:** Supports video files, RTSP streams, and USB cameras.
-- **Captioning Module:** Utilizes a fine-tuned BLIP model to generate descriptive captions on the fly.
+- **Captioning Module:** Utilizes the pretrained BLIP model to generate descriptive captions on the fly.
 - **Log Monitoring Module:** A Flask-based web server displays real-time terminal logs.
 
 ---
@@ -81,8 +79,8 @@ The primary goal of this project is to deliver a robust, real-time video caption
 Open your terminal (or Command Prompt on Windows) and run:
 
 ```
-git clone https://github.com/danyalwg/RealTime-Drone-Video-Captioning.git
-cd RealTime-Drone-Video-Captioning
+git clone https://github.com/danyalwg/Drone-Video-Captioning.git
+cd Drone-Video-Captioning
 ```
 
 ### Setup on Ubuntu
@@ -110,7 +108,8 @@ cd RealTime-Drone-Video-Captioning
 4. **Install Python Dependencies:**
 
    ```
-   pip3 install -r requirements.txt
+   python -m pip install torch
+   python -m pip install -r requirements.txt
    ```
 
 ### Setup on Windows
@@ -129,7 +128,8 @@ cd RealTime-Drone-Video-Captioning
    Open Command Prompt and run:
 
    ```
-   pip3 install -r requirements.txt
+   python -m pip install torch
+   python -m pip install -r requirements.txt
    ```
 
 4. **Verify Installation:**
@@ -147,7 +147,7 @@ cd RealTime-Drone-Video-Captioning
    Navigate to the repository folder and run:
 
    ```
-   python3 app.py
+   python app.py
    ```
 
 2. **Interacting with the UI:**
@@ -166,7 +166,7 @@ cd RealTime-Drone-Video-Captioning
 
 ## Fine-Tuning the BLIP Model
 
-The BLIP model (Salesforce/blip-image-captioning-large) was fine-tuned to meet domain-specific requirements. The process enhanced the model’s caption quality and contextual accuracy.
+The following notes describe a separate training experiment. The [plots](Plots/) document that run. This repository ships the viewer without a training script or custom weights. The metrics below do not describe the default model loaded by `app.py`.
 
 ### Training Setup
 
@@ -207,7 +207,7 @@ The BLIP model (Salesforce/blip-image-captioning-large) was fine-tuned to meet d
 
 ### Plot Generation, Annotation, and Analysis
 
-The training process generates several plots to monitor model performance. All plots are saved in the **plots** folder in the repository.
+The training process generates several plots to monitor model performance. All plots are saved in the **Plots** folder in the repository.
 
 1. **BLEU Score vs Epoch**  
    - **Description:** Evaluates the quality of machine-generated translations.
@@ -285,5 +285,3 @@ The training process generates several plots to monitor model performance. All p
   **A:** Yes, adjust the hyperparameters in your training script as needed.
 
 ---
-
-*End of README*
